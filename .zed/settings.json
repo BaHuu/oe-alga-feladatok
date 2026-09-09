@@ -1,0 +1,7 @@
+{
+  "env": {
+    "DOTNET_ROOT": "/home/bahu/.local/share/mise/installs/dotnet/10.0.400",
+    "DOTNET_ROOT_X64": "/home/bahu/.local/share/mise/installs/dotnet/10.0.400",
+    "PATH": "/home/bahu/.local/share/mise/installs/dotnet/10.0.400/bin:${PATH}"
+  }
+}
