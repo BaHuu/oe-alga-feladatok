@@ -15,7 +15,7 @@ public interface IFuggo
     bool FuggosegTeljesul { get; }
 }
 
-public class FeladatTarolo<T> where T : IVegrehajthato
+public class FeladatTarolo<T> : IEnumerable<T> where T : IVegrehajthato
 {
     internal T[] tarolo;
     internal int n = 0;
@@ -43,6 +43,100 @@ public class FeladatTarolo<T> where T : IVegrehajthato
         {
             tarolo[i].Vegrehajtas();
         }
+    }
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        return new FeladatTaroloBejaro<T>(tarolo, n);
+    }
+
+    private IEnumerator GetEnumerator1()
+    {
+        return this.GetEnumerator();
+    }
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator1();
+    }
+}
+
+public class FeladatTaroloBejaro<T> : IEnumerator<T>
+{
+    private T[] _tarolo;
+    int n;
+    int aktualisIndex = 0;
+
+    private T _current;
+
+    public T Current
+    {
+        get
+        {
+            return _current;
+        }
+    }
+
+    private object Current1
+    {
+
+        get { return this.Current; }
+    }
+
+    object IEnumerator.Current
+    {
+        get { return Current1; }
+    }
+
+    public void Reset()
+    {
+        aktualisIndex = 0;
+    }
+
+    public bool MoveNext()
+    {
+        if (aktualisIndex < n)
+        {
+            _current = _tarolo[aktualisIndex];
+            aktualisIndex++;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public FeladatTaroloBejaro(T[] tarolo, int n)
+    {
+        _tarolo = tarolo;
+        this.n = n;
+    }
+
+    private bool disposedValue = false;
+    public void Dispose()
+    {
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!this.disposedValue)
+        {
+            if (disposing)
+            {
+                // Dispose of managed resources.
+            }
+            //_current = null;
+
+        }
+
+        this.disposedValue = true;
+    }
+
+     ~FeladatTaroloBejaro()
+    {
+        Dispose(disposing: false);
     }
 }
 
