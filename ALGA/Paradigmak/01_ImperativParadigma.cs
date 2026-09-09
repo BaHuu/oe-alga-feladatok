@@ -50,13 +50,9 @@ public class FeladatTarolo<T> : IEnumerable<T> where T : IVegrehajthato
         return new FeladatTaroloBejaro<T>(tarolo, n);
     }
 
-    private IEnumerator GetEnumerator1()
-    {
-        return this.GetEnumerator();
-    }
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return GetEnumerator1();
+        return GetEnumerator();
     }
 }
 
@@ -70,20 +66,13 @@ public class FeladatTaroloBejaro<T> : IEnumerator<T>
 
     public T Current => _current!;
 
-    private object? Current1
-    {
 
-        get { return this.Current; }
-    }
-
-    object? IEnumerator.Current
-    {
-        get { return Current1; }
-    }
+    object? IEnumerator.Current => Current;
 
     public void Reset()
     {
         aktualisIndex = 0;
+        _current = default;
     }
 
     public bool MoveNext()
@@ -106,45 +95,18 @@ public class FeladatTaroloBejaro<T> : IEnumerator<T>
         this.n = n;
     }
 
-    private bool disposedValue = false;
-    public void Dispose()
-    {
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
-    }
 
-    protected virtual void Dispose(bool disposing)
-    {
-        if (!this.disposedValue)
-        {
-            if (disposing)
-            {
-                // Dispose of managed resources.
-            }
-            //_current = null;
-
-        }
-
-        this.disposedValue = true;
-    }
-
-     ~FeladatTaroloBejaro()
-    {
-        Dispose(disposing: false);
-    }
+    public void Dispose() {}
 }
 
 public class TaroloMegteltKivetel : Exception
 {
-    public TaroloMegteltKivetel(string message) : base(message)
-    {
-    }
+    public TaroloMegteltKivetel(string message) : base(message) {}
 }
 
 public class FuggoFeladatTarolo<T> : FeladatTarolo<T> where T : IVegrehajthato, IFuggo
 {
-    public FuggoFeladatTarolo(int meret) : base(meret)
-    { }
+    public FuggoFeladatTarolo(int meret) : base(meret) {}
 
     public override void MindentVegrehajt()
     {
