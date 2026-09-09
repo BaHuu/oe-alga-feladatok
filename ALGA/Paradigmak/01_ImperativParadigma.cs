@@ -66,23 +66,17 @@ public class FeladatTaroloBejaro<T> : IEnumerator<T>
     int n;
     int aktualisIndex = 0;
 
-    private T _current;
+    private T? _current;
 
-    public T Current
-    {
-        get
-        {
-            return _current;
-        }
-    }
+    public T Current => _current!;
 
-    private object Current1
+    private object? Current1
     {
 
         get { return this.Current; }
     }
 
-    object IEnumerator.Current
+    object? IEnumerator.Current
     {
         get { return Current1; }
     }
