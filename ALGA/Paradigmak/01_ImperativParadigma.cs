@@ -1,6 +1,4 @@
-﻿#pragma warning disable IDE0290
-
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -47,7 +45,7 @@ public class FeladatTarolo<T> : IEnumerable<T> where T : IVegrehajthato
         }
     }
 
-    public IEnumerator<T> GetEnumerator()
+    public virtual IEnumerator<T> GetEnumerator()
     {
         return new FeladatTaroloBejaro<T>(tarolo, n);
     }
@@ -61,8 +59,8 @@ public class FeladatTarolo<T> : IEnumerable<T> where T : IVegrehajthato
 public class FeladatTaroloBejaro<T> : IEnumerator<T>
 {
     private readonly T[] _tarolo;
-    int n;
-    int aktualisIndex = 0;
+    private readonly int _n;
+    private int _aktualisIndex = 0;
 
     private T? _current;
 
@@ -73,16 +71,16 @@ public class FeladatTaroloBejaro<T> : IEnumerator<T>
 
     public void Reset()
     {
-        aktualisIndex = 0;
+        _aktualisIndex = 0;
         _current = default;
     }
 
     public bool MoveNext()
     {
-        if (aktualisIndex < n)
+        if (_aktualisIndex < _n)
         {
-            _current = _tarolo[aktualisIndex];
-            aktualisIndex++;
+            _current = _tarolo[_aktualisIndex];
+            _aktualisIndex++;
             return true;
         }
         else
@@ -94,11 +92,14 @@ public class FeladatTaroloBejaro<T> : IEnumerator<T>
     public FeladatTaroloBejaro(T[] tarolo, int n)
     {
         _tarolo = tarolo;
-        this.n = n;
+        this._n = n;
     }
 
 
-    public void Dispose() {}
+    public void Dispose()
+    {
+        GC.SuppressFinalize(this);
+    }
 }
 
 public class TaroloMegteltKivetel : Exception
