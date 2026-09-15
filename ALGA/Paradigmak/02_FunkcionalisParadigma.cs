@@ -7,17 +7,29 @@ namespace OE.ALGA.Paradigmak;
 
 public class FeltetelesFeladatTarolo<T> : FeladatTarolo<T> where T : IVegrehajthato
 {
+    public Func<T, bool>? BejaroFeltetel { get; set; }
+
     public FeltetelesFeladatTarolo(int meret) : base(meret) { }
 
     public void FeltetelesVegrehajtas(Func<T, bool> feltetel)
     {
         for (int i = 0; i < n; i++)
         {
-            if(feltetel(tarolo[i]))
+            if (feltetel(tarolo[i]))
             {
                 tarolo[i].Vegrehajtas();
             }
         }
+    }
+
+    public override IEnumerator<T> GetEnumerator()
+    {
+        if (BejaroFeltetel == null)
+        {
+            return new FeltetelesFeladatTaroloBejaro<T>(tarolo, n, _ => true);
+        }
+
+        return new FeltetelesFeladatTaroloBejaro<T>(tarolo, n, BejaroFeltetel);
     }
 }
 
@@ -64,5 +76,8 @@ public class FeltetelesFeladatTaroloBejaro<T> : IEnumerator<T>
         return false;
     }
 
-    public void Dispose() {}
+    public void Dispose()
+    {
+        GC.SuppressFinalize(this);
+    }
 }
