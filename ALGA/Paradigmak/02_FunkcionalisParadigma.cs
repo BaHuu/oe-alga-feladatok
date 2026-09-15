@@ -20,3 +20,49 @@ public class FeltetelesTaroloVegrehajtas<T> : FeladatTarolo<T> where T : IVegreh
         }
     }
 }
+
+public class FeltetelesFeladatTaroloBejaro<T> : IEnumerator<T>
+{
+    private readonly Func<T, bool> _feltetel;
+    private readonly T[] _tarolo;
+    private readonly int _n;
+    private int _aktualisIndex = 0;
+
+    private T? _current;
+
+    public T Current => _current!;
+
+    object? IEnumerator.Current => Current;
+
+    public FeltetelesFeladatTaroloBejaro(T[] tarolo, int n, Func<T, bool> feltetel)
+    {
+        _feltetel = feltetel;
+        _tarolo = tarolo;
+        _n = n;
+    }
+
+    public void Reset()
+    {
+        _aktualisIndex = 0;
+        _current = default;
+    }
+
+    public bool MoveNext()
+    {
+        while (_aktualisIndex < _n)
+        {
+            T elem = _tarolo[_aktualisIndex++];
+
+            if (_feltetel(elem))
+            {
+                _current = elem;
+                return true;
+            }
+        }
+
+        _current = default;
+        return false;
+    }
+
+    public void Dispose() {}
+}
