@@ -5,9 +5,9 @@ using System.Collections.Generic;
 namespace OE.ALGA.Paradigmak;
 // 2. heti labor feladat - Tesztek: 02_FunkcionálisParadigmaTesztek.cs
 
-public class FeltetelesTaroloVegrehajtas<T> : FeladatTarolo<T> where T : IVegrehajthato
+public class FeltetelesFeladatTarolo<T> : FeladatTarolo<T> where T : IVegrehajthato
 {
-    public FeltetelesTaroloVegrehajtas(int meret) : base(meret) { }
+    public FeltetelesFeladatTarolo(int meret) : base(meret) { }
 
     public void FeltetelesVegrehajtas(Func<T, bool> feltetel)
     {
