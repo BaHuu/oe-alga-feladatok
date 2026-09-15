@@ -1,4 +1,6 @@
-﻿using System;
+﻿#pragma warning disable IDE0290
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -58,7 +60,7 @@ public class FeladatTarolo<T> : IEnumerable<T> where T : IVegrehajthato
 
 public class FeladatTaroloBejaro<T> : IEnumerator<T>
 {
-    private T[] _tarolo;
+    private readonly T[] _tarolo;
     int n;
     int aktualisIndex = 0;
 
