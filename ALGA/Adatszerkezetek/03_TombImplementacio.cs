@@ -11,7 +11,7 @@ namespace OE.ALGA.Adatszerkezetek
         private T[] E;
         private int _n;
 
-        public bool Ures { get; }
+        public bool Ures { get { return _n == 0; } }
 
         public TombVerem(int meret)
         {
@@ -39,7 +39,7 @@ namespace OE.ALGA.Adatszerkezetek
 
         public T Felso()
         {
-            return E[_n];
+            return E[_n-1];
         }
     }
 
@@ -53,22 +53,21 @@ namespace OE.ALGA.Adatszerkezetek
         public TombSor(int meret)
         {
             E = new T[meret];
-            _e = -1;
-            _u = -1;
+            _e = 0;
+            _u = 0;
             _n = 0;
 
         }
 
-
-        public bool Ures { get; }
+        public bool Ures { get{ return _n == 0; } }
 
         public void Sorba(T ertek)
         {
             if (_n < E.Length)
             {
-                _n++;
-                _u %= E.Length;
                 E[_u] = ertek;
+                _u = (_u + 1) % E.Length;
+                _n++;
             }
             else
             {
@@ -80,9 +79,10 @@ namespace OE.ALGA.Adatszerkezetek
         {
             if (_n > 0)
             {
+                T ertek = E[_e];
+                _e = (_e + 1) % E.Length;
                 _n--;
-                _e %= E.Length;
-                return E[_e];
+                return ertek;
             }
             else
             {
