@@ -129,7 +129,7 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Hozzafuz(T ertek)
         {
-            Beszur(_n + 1, ertek);
+            Beszur(_n, ertek);
         }
 
         public void Beszur(int index, T ertek)
