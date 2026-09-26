@@ -108,7 +108,7 @@ namespace OE.ALGA.Adatszerkezetek
 
         private T[] E;
         private int _n;
-        public int Elemszam { get; }
+        public int Elemszam { get { return _n; } }
 
         public TombLista(int meret = 1)
         {
