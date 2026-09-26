@@ -64,36 +64,175 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Sorba(T ertek)
         {
-            if(_n < E.Length)
+            if (_n < E.Length)
             {
                 _n++;
                 _u %= E.Length;
                 E[_u] = ertek;
-            } else {
+            }
+            else
+            {
                 throw new NincsHelyKivetel();
             }
         }
 
         public T Sorbol()
         {
-            if(_n > 0)
+            if (_n > 0)
             {
                 _n--;
                 _e %= E.Length;
                 return E[_e];
-            } else {
+            }
+            else
+            {
                 throw new NincsElemKivetel();
             }
         }
 
         public T Elso()
         {
-            if(_n > 0)
+            if (_n > 0)
             {
                 return E[_e % E.Length];
-            } else {
+            }
+            else
+            {
                 throw new NincsElemKivetel();
             }
+        }
+    }
+
+    public class TombLista<T> : IEnumerable<T>, Lista<T>
+    {
+
+        private T[] E;
+        private int _n;
+        public int Elemszam { get; }
+
+        public TombLista(int meret = 1)
+        {
+            E = new T[meret];
+        }
+
+        public T Kiolvas(int index)
+        {
+            if (index < 0 || index > _n) throw new HibasIndexKivetel();
+            return E[index];
+        }
+
+        public void Modosit(int index, T ertek)
+        {
+            if (index < 0 || index > _n) throw new HibasIndexKivetel();
+            E[index] = ertek;
+        }
+
+        public void Hozzafuz(T ertek)
+        {
+            Beszur(_n + 1, ertek);
+        }
+
+        public void Beszur(int index, T ertek)
+        {
+            if (index < 0 || index > _n) throw new HibasIndexKivetel();
+            if (_n == E.Length) MeretNovel();
+
+            for (int i = _n; i > index; i--)
+            {
+                E[i] = E[i - 1];
+            }
+
+            E[index] = ertek;
+            _n++;
+        }
+
+        public void Torol(T ertek)
+        {
+            int db = 0;
+            for (int i = 0; i < _n; i++)
+            {
+                if (E[i].Equals(ertek))
+                {
+                    db++;
+                }
+                else
+                {
+                    E[i - db] = E[i];
+                }
+            }
+            _n -= db;
+        }
+
+        public void Bejar(Action<T> muvelet)
+        {
+            for (int i = 0; i < _n; i++)
+            {
+                muvelet(E[i]);
+            }
+        }
+
+        private void MeretNovel()
+        {
+            T[] temp = E;
+            E = new T[temp.Length * 2];
+            for (int i = 0; i < temp.Length; i++)
+            {
+                E[i] = temp[i];
+            }
+        }
+
+        public virtual IEnumerator<T> GetEnumerator()
+        {
+            return new TombListaBejaro<T>(E, _n);
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+
+    public class TombListaBejaro<T> : IEnumerator<T>
+    {
+        private readonly T[] _tarolo;
+        private readonly int _n;
+        private int _aktualisIndex = 0;
+
+        private T? _current;
+
+        public T Current => _current!;
+
+        object? IEnumerator.Current => Current;
+
+        public TombListaBejaro(T[] tarolo, int n)
+        {
+            _tarolo = tarolo;
+            this._n = n;
+        }
+
+        public void Reset()
+        {
+            _aktualisIndex = 0;
+            _current = default;
+        }
+
+        public bool MoveNext()
+        {
+            if (_aktualisIndex < _n)
+            {
+                _current = _tarolo[_aktualisIndex];
+                _aktualisIndex++;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
         }
     }
 }
