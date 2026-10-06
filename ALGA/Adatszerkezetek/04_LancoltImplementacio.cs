@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace OE.ALGA.Adatszerkezetek
 {
 
-    public class LancoltVerem<T>
+    public class LancoltVerem<T> : Verem<T>
     {
         LancElem<T>? fej;
         public bool Ures { get { return fej is null; } }
