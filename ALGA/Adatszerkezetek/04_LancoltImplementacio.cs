@@ -70,36 +70,28 @@ namespace OE.ALGA.Adatszerkezetek
                 }
                 tmp.kov = uj;
             }
+            Elemszam++;
         }
 
         public void Beszur(int index, T ertek)
         {
-            if (fej is not null || index == 0)
+            if (index < 0 || index >= Elemszam) throw new HibasIndexKivetel();
+
+            if (index == 0)
             {
-                LancElem<T> uj = new(ertek, fej);
-                fej = uj;
+                fej = new LancElem<T>(ertek, fej);
             }
             else
             {
-                var tmp = fej;
-                int i = 1;
-
-                while (tmp.kov is not null && i < index)
+                var elozo = fej!;
+                for (int i = 1; i < index; i++)
                 {
-                    tmp = tmp.kov;
-                    i++;
+                    elozo = elozo.kov!;
                 }
-
-                if (i == index)
-                {
-                    LancElem<T> uj = new(ertek, tmp.kov);
-                    tmp.kov = uj;
-                }
-                else
-                {
-                    throw new HibasIndexKivetel();
-                }
+                elozo.kov = new LancElem<T>(ertek, elozo.kov);
             }
+
+            Elemszam++;
         }
 
         public void Torol(T ertek)
@@ -126,6 +118,7 @@ namespace OE.ALGA.Adatszerkezetek
                         e.kov = q;
                     }
                     tmp = q;
+                    Elemszam--;
                 }
             } while (tmp is not null);
 
