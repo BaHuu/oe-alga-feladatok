@@ -25,12 +25,15 @@ namespace OE.ALGA.Adatszerkezetek
 
         public bool Eleme(T ertek)
         {
-
+            return ReszfaEleme(gyoker, ertek);
         }
 
         private static bool ReszfaEleme(FaElem<T> p, T ertek)
         {
-
+            if (p is null) return false;
+            if (p.tart.Equals(ertek)) return true;
+            if (ertek.CompareTo(p.tart) < 0) return ReszfaEleme(p.bal, ertek);
+            return ReszfaEleme(p.jobb, ertek);
         }
 
         public void Torol(T ertek)
@@ -50,21 +53,37 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Bejar(Action<T> muvelet)
         {
-
+            ReszfaBejarasPreOrder(gyoker, muvelet);
         }
 
-        private static void ReszfaBejarasPreOrder(FaElem<T> p, Action<T> muvelet)
+        protected void ReszfaBejarasPreOrder(FaElem<T> p, Action<T> muvelet)
         {
-
+            if (p is not null)
+            {
+                muvelet(p.tart);
+                ReszfaBejarasPreOrder(p.bal, muvelet);
+                ReszfaBejarasPreOrder(p.jobb, muvelet);
+            }
         }
 
-        private static void ReszfaBejarasInOrder(FaElem<T> p, Action<T> muvelet)
+        protected void ReszfaBejarasInOrder(FaElem<T> p, Action<T> muvelet)
         {
-
+            if (p is not null)
+            {
+                ReszfaBejarasPreOrder(p.bal, muvelet);
+                muvelet(p.tart);
+                ReszfaBejarasPreOrder(p.jobb, muvelet);
+            }
         }
 
-        private static void ReszfaBejarasPostOrder(FaElem<T> p, Action<T> muvelet){
-
+        protected void ReszfaBejarasPostOrder(FaElem<T> p, Action<T> muvelet)
+        {
+            if (p is not null)
+            {
+                ReszfaBejarasPreOrder(p.bal, muvelet);
+                ReszfaBejarasPreOrder(p.jobb, muvelet);
+                muvelet(p.tart);
+            }
         }
     }
 
