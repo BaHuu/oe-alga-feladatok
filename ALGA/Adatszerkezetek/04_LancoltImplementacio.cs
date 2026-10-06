@@ -75,7 +75,7 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Beszur(int index, T ertek)
         {
-            if (index < 0 || index >= Elemszam) throw new HibasIndexKivetel();
+            if (index < 0 || index > Elemszam) throw new HibasIndexKivetel();
 
             if (index == 0)
             {
@@ -153,29 +153,26 @@ namespace OE.ALGA.Adatszerkezetek
 
         object? IEnumerator.Current => Current;
 
-        LancElem<T> fej;
+        private readonly LancElem<T>? first;
+        private LancElem<T>? next;
 
-        private LancElem<T> first;
-
-        public LancoltListaBejaro(LancElem<T> fej)
+        public LancoltListaBejaro(LancElem<T>? fej)
         {
-            first = new LancElem<T>(fej.tart, fej);
-            fej = first;
+            first = fej;
+            next = fej;
         }
 
         public void Reset()
         {
-            fej = first;
+            next = first;
         }
 
         public bool MoveNext()
         {
-            if (fej.kov is not null)
-            {
-                fej = fej.kov;
-                _current = fej.tart;
-            }
-            return false;
+            if (next is null) return false;
+            _current = next.tart;
+            next = next.kov;
+            return true;
         }
 
         public void Dispose()
@@ -223,7 +220,7 @@ namespace OE.ALGA.Adatszerkezetek
         public T Elso()
         {
             if (Ures) throw new NincsElemKivetel();
-            return vege!.tart;
+            return fej!.tart;
         }
     }
 
