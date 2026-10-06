@@ -151,7 +151,7 @@ namespace OE.ALGA.Adatszerkezetek
             int db = 0;
             for (int i = 0; i < _n; i++)
             {
-                if (E[i].Equals(ertek))
+                if (E[i]!.Equals(ertek))
                 {
                     db++;
                 }

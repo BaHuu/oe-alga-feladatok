@@ -96,7 +96,7 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Torol(T ertek)
         {
-            LancElem<T> tmp = fej;
+            LancElem<T>? tmp = fej;
             LancElem<T>? e = null;
             do
             {
@@ -108,7 +108,7 @@ namespace OE.ALGA.Adatszerkezetek
 
                 if (tmp is not null)
                 {
-                    LancElem<T> q = tmp.kov;
+                    LancElem<T>? q = tmp.kov;
                     if (e is null)
                     {
                         fej = q;
@@ -263,7 +263,7 @@ namespace OE.ALGA.Adatszerkezetek
             {
                 throw new NincsElemKivetel();
             } else {
-                return fej.tart;
+                return fej!.tart;
             }
         }
 
