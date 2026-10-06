@@ -5,11 +5,11 @@ using System.Collections.Generic;
 namespace OE.ALGA.Adatszerkezetek
 {
 
-    public class LancoltLista<T> : Lista<T>
+    public class LancoltLista<T> : Lista<T>, IEnumerable<T>
     {
         LancElem<T>? fej;
 
-        public int Elemszam { get; }
+        public int Elemszam { get; private set; }
 
         public LancoltLista()
         {
@@ -18,6 +18,8 @@ namespace OE.ALGA.Adatszerkezetek
 
         public T Kiolvas(int index)
         {
+            if (index < 0 || index >= Elemszam) throw new HibasIndexKivetel();
+
             var tmp = fej;
             int i = 0;
             while (tmp is not null && i < index)
@@ -32,9 +34,11 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Modosit(int index, T ertek)
         {
+            if (index < 0 || index >= Elemszam) throw new HibasIndexKivetel();
+
             var tmp = fej;
             int i = 0;
-            while (p is not null && i < index)
+            while (tmp is not null && i < index)
             {
                 tmp = tmp.kov;
                 i++;
@@ -43,7 +47,9 @@ namespace OE.ALGA.Adatszerkezetek
             if (tmp is not null)
             {
                 tmp.tart = ertek;
-            } else {
+            }
+            else
+            {
                 throw new HibasIndexKivetel();
             }
         }
@@ -54,7 +60,9 @@ namespace OE.ALGA.Adatszerkezetek
             if (fej is null)
             {
                 fej = uj;
-            } else {
+            }
+            else
+            {
                 var tmp = fej;
                 while (tmp.kov is not null)
                 {
@@ -66,11 +74,13 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Beszur(int index, T ertek)
         {
-            if(fej is not null || index == 0)
+            if (fej is not null || index == 0)
             {
                 LancElem<T> uj = new(ertek, fej);
                 fej = uj;
-            } else {
+            }
+            else
+            {
                 var tmp = fej;
                 int i = 1;
 
@@ -84,7 +94,9 @@ namespace OE.ALGA.Adatszerkezetek
                 {
                     LancElem<T> uj = new(ertek, tmp.kov);
                     tmp.kov = uj;
-                } else {
+                }
+                else
+                {
                     throw new HibasIndexKivetel();
                 }
             }
@@ -127,6 +139,55 @@ namespace OE.ALGA.Adatszerkezetek
                 muvelet(tmp.tart);
                 tmp = tmp.kov;
             }
+        }
+
+        public virtual IEnumerator<T> GetEnumerator()
+        {
+            return new LancoltListaBejaro<T>(fej);
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+
+    public class LancoltListaBejaro<T> : IEnumerator<T>
+    {
+        private T? _current;
+
+        public T Current => _current!;
+
+        object? IEnumerator.Current => Current;
+
+        LancElem<T> fej;
+
+        private LancElem<T> first;
+
+        public LancoltListaBejaro(LancElem<T> fej)
+        {
+            first = new LancElem<T>(fej.tart, fej);
+            fej = first;
+        }
+
+        public void Reset()
+        {
+            fej = first;
+        }
+
+        public bool MoveNext()
+        {
+            if (fej.kov is not null)
+            {
+                fej = fej.kov;
+                _current = fej.tart;
+            }
+            return false;
+        }
+
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
         }
     }
 
