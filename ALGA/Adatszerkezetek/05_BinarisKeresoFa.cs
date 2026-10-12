@@ -55,27 +55,19 @@ namespace OE.ALGA.Adatszerkezetek
         {
             if (p is null) throw new NincsElemKivetel();
 
-            if (p.tart.CompareTo(ertek) < 0)
+            int eredmeny = ertek.CompareTo(p.tart);
+
+            if (eredmeny < 0)
             {
                 p.jobb = ReszfabolTorol(p.jobb, ertek);
             }
-            else
+            else if(eredmeny > 0)
             {
-                if (p.bal is null)
-                {
-                    p = p.jobb;
-                }
-                else
-                {
-                    if (p.jobb is null)
-                    {
-                        p = p.bal;
-                    }
-                    else
-                    {
-                        p.bal = KetGyerekesTorles(p, p.bal);
-                    }
-                }
+                p.jobb = ReszfabolTorol(p.jobb, ertek);
+            } else {
+                if (p.bal is null) return p.jobb;
+                if (p.jobb is null) return p.bal;
+                p.bal = KetGyerekesTorles(p, p.bal);
             }
 
             return p;
