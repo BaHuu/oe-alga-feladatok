@@ -59,7 +59,7 @@ namespace OE.ALGA.Adatszerkezetek
 
             if (eredmeny < 0)
             {
-                p.jobb = ReszfabolTorol(p.jobb, ertek);
+                p.bal = ReszfabolTorol(p.bal, ertek);
             }
             else if(eredmeny > 0)
             {
@@ -73,17 +73,16 @@ namespace OE.ALGA.Adatszerkezetek
             return p;
         }
 
-        private static FaElem<T> KetGyerekesTorles(FaElem<T> p, FaElem<T> ertek)
+        private static FaElem<T> KetGyerekesTorles(FaElem<T> e, FaElem<T> r)
         {
-            if (p.jobb is null)
+            if (r.jobb is not null)
             {
-                p.jobb = KetGyerekesTorles(ertek, p.jobb);
-                return p;
-            } else {
-                ertek.tart = p.tart;
-                p = p.bal;
-                return p;
+                r.jobb = KetGyerekesTorles(e, r.jobb);
+                return r;
             }
+
+            e.tart = r.tart;
+            return r.bal;
         }
 
         public void Bejar(Action<T> muvelet)
