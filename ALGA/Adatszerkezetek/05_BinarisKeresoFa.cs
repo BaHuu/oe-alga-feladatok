@@ -15,12 +15,22 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Beszur(T ertek)
         {
-
+            gyoker = ReszfabaBeszur(gyoker, ertek);
         }
 
-        private static void ReszfabaBeszur(FaElem<T> p, T ertek)
+        private static FaElem<T> ReszfabaBeszur(FaElem<T> p, T ertek)
         {
+            if (p is null) return new(ertek);
+            if (ertek.CompareTo(p.tart) < 0)
+            {
+                p.bal = ReszfabaBeszur(p.bal, ertek);
+            }
+            else if (ertek.CompareTo(p.tart) > 0)
+            {
+                p.jobb = ReszfabaBeszur(p.jobb, ertek);
+            }
 
+            return p;
         }
 
         public bool Eleme(T ertek)
@@ -38,17 +48,50 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Torol(T ertek)
         {
-
+            gyoker = ReszfabolTorol(gyoker, ertek);
         }
 
         private static FaElem<T> ReszfabolTorol(FaElem<T> p, T ertek)
         {
+            if (p is null) throw new NincsElemKivetel();
 
+            if (p.tart.CompareTo(ertek) < 0)
+            {
+                p.jobb = ReszfabolTorol(p.jobb, ertek);
+            }
+            else
+            {
+                if (p.bal is null)
+                {
+                    p = p.jobb;
+                }
+                else
+                {
+                    if (p.jobb is null)
+                    {
+                        p = p.bal;
+                    }
+                    else
+                    {
+                        p.bal = KetGyerekesTorles(p, p.bal);
+                    }
+                }
+            }
+
+            return p;
         }
 
-        private static FaElem<T> KetGyerekesTorles(FaElem<T> p, T ertek)
+        private static FaElem<T> KetGyerekesTorles(FaElem<T> p, FaElem<T> ertek)
         {
-
+            if (p.jobb is null)
+            {
+                p.jobb = KetGyerekesTorles(ertek, p.jobb);
+                return p;
+            } else {
+                ertek.tart = p.tart;
+                p = p.bal;
+                return p;
+            }
         }
 
         public void Bejar(Action<T> muvelet)
