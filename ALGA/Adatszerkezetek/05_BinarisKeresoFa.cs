@@ -18,7 +18,7 @@ namespace OE.ALGA.Adatszerkezetek
             gyoker = ReszfabaBeszur(gyoker, ertek);
         }
 
-        private static FaElem<T> ReszfabaBeszur(FaElem<T> p, T ertek)
+        private static FaElem<T> ReszfabaBeszur(FaElem<T>? p, T ertek)
         {
             if (p is null) return new(ertek);
             if (ertek.CompareTo(p.tart) < 0)
@@ -38,7 +38,7 @@ namespace OE.ALGA.Adatszerkezetek
             return ReszfaEleme(gyoker, ertek);
         }
 
-        private static bool ReszfaEleme(FaElem<T> p, T ertek)
+        private static bool ReszfaEleme(FaElem<T>? p, T ertek)
         {
             if (p is null) return false;
             if (p.tart.Equals(ertek)) return true;
@@ -51,7 +51,7 @@ namespace OE.ALGA.Adatszerkezetek
             gyoker = ReszfabolTorol(gyoker, ertek);
         }
 
-        private static FaElem<T> ReszfabolTorol(FaElem<T> p, T ertek)
+        private static FaElem<T>? ReszfabolTorol(FaElem<T>? p, T ertek)
         {
             if (p is null) throw new NincsElemKivetel();
 
@@ -73,7 +73,7 @@ namespace OE.ALGA.Adatszerkezetek
             return p;
         }
 
-        private static FaElem<T> KetGyerekesTorles(FaElem<T> e, FaElem<T> r)
+        private static FaElem<T>? KetGyerekesTorles(FaElem<T> e, FaElem<T> r)
         {
             if (r.jobb is not null)
             {
@@ -90,7 +90,7 @@ namespace OE.ALGA.Adatszerkezetek
             ReszfaBejarasPreOrder(gyoker, muvelet);
         }
 
-        protected void ReszfaBejarasPreOrder(FaElem<T> p, Action<T> muvelet)
+        protected void ReszfaBejarasPreOrder(FaElem<T>? p, Action<T> muvelet)
         {
             if (p is not null)
             {
