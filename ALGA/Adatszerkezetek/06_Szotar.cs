@@ -26,7 +26,7 @@ namespace OE.ALGA.Adatszerkezetek
         {
             E = new SzotarElem<K, T>[meret];
             U = new LancoltLista<SzotarElem<K, T>>();
-            h = kulcs => hasitoFuggveny(kulcs) % meret;
+            h = kulcs => Math.Abs(hasitoFuggveny(kulcs) % E.Length);
         }
 
         public HasitoSzotarTulcsordulasiTerulettel(int meret)
