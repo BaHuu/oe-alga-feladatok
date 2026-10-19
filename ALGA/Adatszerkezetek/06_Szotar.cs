@@ -96,7 +96,6 @@ namespace OE.ALGA.Adatszerkezetek
                     U.Torol(item);
                     return;
                 }
-
             }
 
             throw new HibasKulcsKivetel();
