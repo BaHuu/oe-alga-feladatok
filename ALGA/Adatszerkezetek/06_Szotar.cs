@@ -73,7 +73,10 @@ namespace OE.ALGA.Adatszerkezetek
 
         public T Kiolvas(K kulcs)
         {
-
+            var possibleValue = KulcsKeres(kulcs);
+            if (possibleValue is not null)
+                return possibleValue.tart;
+            throw new HibasKulcsKivetel();
         }
 
         public void Torol(K kulcs)
