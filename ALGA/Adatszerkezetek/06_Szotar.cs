@@ -52,16 +52,19 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Beir(K kulcs, T ertek)
         {
-            if (KulcsKeres(kulcs) is not null)
+            var possibleValue = KulcsKeres(kulcs);
+
+            if (possibleValue is not null)
             {
-                KulcsKeres(kulcs)!.tart = ertek;
+                possibleValue.tart = ertek;
                 return;
             }
 
             var elem = new SzotarElem<K, T>(kulcs, ertek);
-            if (E[h(kulcs)] is null)
+            var index = h(kulcs);
+            if (E[index] is null)
             {
-                E[h(kulcs)] = elem;
+                E[index] = elem;
                 return;
             }
 
