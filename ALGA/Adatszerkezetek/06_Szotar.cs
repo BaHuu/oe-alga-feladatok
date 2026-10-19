@@ -36,14 +36,14 @@ namespace OE.ALGA.Adatszerkezetek
         {
             var elem = E[h(kulcs)];
 
-            if (elem is not null && elem.kulcs.Equals(kulcs))
+            if (elem is not null && elem.kulcs!.Equals(kulcs))
             {
                 return elem;
             }
 
             foreach (var item in U)
             {
-                if (item.kulcs.Equals(kulcs))
+                if (item.kulcs!.Equals(kulcs))
                     return item;
             }
 
@@ -81,7 +81,25 @@ namespace OE.ALGA.Adatszerkezetek
 
         public void Torol(K kulcs)
         {
+            var elem = E[h(kulcs)];
 
+            if (elem is not null && elem.kulcs!.Equals(kulcs))
+            {
+                E[h(kulcs)] = null;
+                return;
+            }
+
+            foreach (var item in U)
+            {
+                if (item.kulcs!.Equals(kulcs))
+                {
+                    U.Torol(item);
+                    return;
+                }
+
+            }
+
+            throw new HibasKulcsKivetel();
         }
     }
 }
